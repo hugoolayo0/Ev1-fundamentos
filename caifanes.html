@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Caifanes — HJOR_EV1:PAGINA DE TRIBUTO:</title>
+<title>Caifanes — HJOR_Pagina de caifanes:</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -161,6 +161,114 @@
     color: var(--ink-dim);
   }
 
+
+  .tickets-grid{
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px;
+  }
+
+  .tickets-grid h3{
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 15px;
+    color: var(--ink);
+    margin-bottom: 12px;
+  }
+
+  .btn{
+    background: transparent;
+    border: 1px solid var(--gold);
+    color: var(--ink);
+    padding: 10px 16px;
+    font-family: 'Inter', sans-serif;
+    font-size: 13px;
+    letter-spacing: 0.01em;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: background .15s ease, color .15s ease;
+  }
+  .btn:hover{ background: var(--gold); color: #1a0a26; }
+  .btn:active{ transform: translateY(1px); }
+
+  .btn-row{ display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+
+  .readout{
+    min-height: 22px;
+    font-size: 14px;
+    color: var(--gold);
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 18px;
+    margin-top: 4px;
+  }
+
+  .dates-menu{
+    list-style: none;
+    margin-top: 14px;
+    border-top: 1px solid var(--line);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height .25s ease;
+  }
+  .dates-menu.open{ max-height: 260px; }
+  .dates-menu li{
+    display: flex;
+    justify-content: space-between;
+    padding: 12px 2px;
+    border-bottom: 1px solid var(--line);
+    font-size: 14px;
+    color: var(--ink-dim);
+  }
+  .dates-menu li span:first-child{ color: var(--ink); }
+
+  .poster-frame{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 260px;
+    border: 1px solid var(--line);
+    overflow: hidden;
+  }
+  #posterImg{
+    width: 200px;
+    max-width: 100%;
+    transition: transform .35s ease, width .3s ease;
+  }
+
+  .order-field{ margin-bottom: 22px; }
+  .order-field label{
+    display: block;
+    font-size: 13px;
+    color: var(--ink-dim);
+    margin-bottom: 8px;
+  }
+  .order-field textarea{
+    width: 100%;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 12px;
+    resize: vertical;
+    min-height: 70px;
+  }
+  .order-field .pass-row{ display: flex; gap: 10px; }
+  .order-field input[type="password"],
+  .order-field input[type="text"].pass-input{
+    flex: 1;
+    background: var(--bg-card);
+    border: 1px solid var(--line);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    font-size: 14px;
+    padding: 10px 12px;
+  }
+
+  @media (max-width: 700px){
+    .tickets-grid{ grid-template-columns: 1fr; gap: 40px; }
+  }
+
   @media (max-width: 560px){
     .timeline li{ grid-template-columns: 64px 1fr; gap: 14px; }
     section{ padding: 64px 0; }
@@ -266,9 +374,143 @@
     </ul>
   </section>
 
+  <section class="tickets">
+    <p class="eyebrow-num">04</p>
+    <h2>Consigue tu boleto</h2>
+
+    <div class="tickets-grid">
+
+      <div class="tickets-col">
+
+        <h3>Fechas y venta</h3>
+        <div class="btn-row">
+          <button class="btn" onclick="toggleMenu()">Mostrar/Ocultar fechas</button>
+          <button class="btn" onclick="showPromo()">Mostrar promoción</button>
+          <button class="btn" onclick="showTime()">Hora de la compra</button>
+        </div>
+        <ul id="datesMenu" class="dates-menu">
+          <li><span>CDMX — Foro Sol</span><span>14 nov 2026</span></li>
+          <li><span>Guadalajara — Auditorio Telmex</span><span>21 nov 2026</span></li>
+          <li><span>Monterrey — Arena Monterrey</span><span>28 nov 2026</span></li>
+        </ul>
+        <p id="promoReadout" class="readout"></p>
+        <p id="timeReadout" class="readout"></p>
+
+        <h3 style="margin-top:32px;">Tu boleto</h3>
+        <div class="btn-row">
+          <button class="btn" onclick="generateFolio()">Generar folio</button>
+          <button class="btn" onclick="randomMessage()">Mensaje del staff</button>
+          <button class="btn" onclick="printTicket()">Imprimir boleto</button>
+        </div>
+        <p id="folioReadout" class="readout"></p>
+        <p id="messageReadout" class="readout"></p>
+
+        <div class="order-field" style="margin-top:28px;">
+          <label for="dedicatoria">Dedicatoria para la banda</label>
+          <textarea id="dedicatoria" oninput="countChars()" placeholder="Escribe unas palabras..."></textarea>
+          <div class="btn-row" style="margin-top:10px;">
+            <button class="btn" onclick="countChars()">Contar caracteres</button>
+          </div>
+          <p id="charReadout" class="readout">0 caracteres</p>
+        </div>
+
+        <div class="order-field">
+          <label for="cvv">Código de seguridad de la tarjeta</label>
+          <div class="pass-row">
+            <input type="password" id="cvv" maxlength="4" placeholder="•••">
+            <button class="btn" onclick="togglePassword()">Ver/Ocultar</button>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="tickets-col">
+        <h3>Afiche del concierto</h3>
+        <div class="poster-frame">
+          <img id="posterImg" src="foto.webp" alt="Afiche de Caifanes">
+        </div>
+        <div class="btn-row" style="margin-top:16px;">
+          <button class="btn" onclick="rotateImage()">Rotar imagen</button>
+          <button class="btn" onclick="resizeImage()">Cambiar tamaño</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
 </div>
 
 <footer>30/08/2026.</footer>
+
+<script>
+  // 1. Mostrar promoción
+  function showPromo(){
+    document.getElementById('promoReadout').textContent =
+      '🎟 Promoción activa: 2x1 en boletos VIP con el código CAIFANES87.';
+  }
+
+  // 2. Mostrar hora actual
+  function showTime(){
+    const now = new Date();
+    document.getElementById('timeReadout').textContent =
+      'Compra registrada a las ' + now.toLocaleTimeString();
+  }
+
+  // 3. Mostrar/Ocultar menú
+  function toggleMenu(){
+    document.getElementById('datesMenu').classList.toggle('open');
+  }
+
+  // 4. Número aleatorio (folio)
+  function generateFolio(){
+    const folio = Math.floor(100000 + Math.random() * 900000);
+    document.getElementById('folioReadout').textContent = 'Folio de tu boleto: #' + folio;
+  }
+
+  // 5. Imprimir página
+  function printTicket(){
+    window.print();
+  }
+
+  // 6. Rotar imagen
+  let rotation = 0;
+  function rotateImage(){
+    rotation += 90;
+    document.getElementById('posterImg').style.transform = 'rotate(' + rotation + 'deg)';
+  }
+
+  // 7. Mensaje aleatorio
+  const staffMessages = [
+    'Las puertas abren dos horas antes del show.',
+    'Llega temprano, "Mátenme porque me muero" abre el setlist casi siempre.',
+    'El estacionamiento del foro se llena rápido, considera usar transporte público.',
+    'Habrá mercancía oficial disponible solo en efectivo.'
+  ];
+  function randomMessage(){
+    const msg = staffMessages[Math.floor(Math.random() * staffMessages.length)];
+    document.getElementById('messageReadout').textContent = msg;
+  }
+
+  // 8. Cambiar tamaño de imagen
+  const posterSizes = ['200px', '140px', '280px'];
+  let sizeIndex = 0;
+  function resizeImage(){
+    sizeIndex = (sizeIndex + 1) % posterSizes.length;
+    document.getElementById('posterImg').style.width = posterSizes[sizeIndex];
+  }
+
+  // 9. Contar caracteres
+  function countChars(){
+    const text = document.getElementById('dedicatoria').value;
+    document.getElementById('charReadout').textContent = text.length + ' caracteres';
+  }
+
+  // 10. Mostrar/Ocultar contraseña
+  function togglePassword(){
+    const field = document.getElementById('cvv');
+    field.type = field.type === 'password' ? 'text' : 'password';
+  }
+</script>
 
 </body>
 </html>
